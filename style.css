@@ -1,0 +1,211 @@
+@import url(./general-styles.css);
+
+.main {
+    width: clamp(16em, 80vw, 20.375em);
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    @media screen and (min-width: 43.75em) {
+        & {
+            width: clamp(20.375em, 65vw, 33.75em);
+        }
+    }
+
+    @media screen and (min-width: 64em) {
+        & {
+            width: 57.5em;
+            flex-direction: row;
+            gap: 2em;
+            align-items: flex-start;
+        }
+    }
+}
+
+.header {
+    width: clamp(16em, 80vw, 20.375em);
+    background-color: var(--color-blue-850);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-items: flex-start;
+    gap: 2em;
+    padding: 2.5em;
+    border-radius: .625em 50% .625em .625em;
+
+    @media screen and (min-width: 43.75em) {
+        & {
+            width: clamp(20.375em, 60vw, 21.875em);
+        }
+    }
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+li button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    height: 3em;
+    background-color: var(--color-blue-950);
+    border: .0625em solid transparent;
+    border-radius: .75em;
+    cursor: pointer;
+}
+
+.storage-info-container {
+    width: clamp(16em, 80vw, 20.375em);
+    padding: 2.5em 2em;
+    background-color: var(--color-blue-850);
+    border-radius: .625em;
+    position: relative;
+
+    & > p {
+        font-size: .875em;
+        color: var(--color-blue-200);
+        line-height: 115%;
+        padding-bottom: 1em;
+    }
+
+    @media screen and (min-width: 43.75em) {
+        & {
+            width: clamp(20.375em, 65vw, 33.75em);
+        }
+    }
+
+    @media screen and (min-width: 64em) {
+        & {
+            align-self: flex-end;
+        }
+    }
+}
+
+.progress-bar-details-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-bar-container {
+    border: .0625em solid transparent;
+    border-radius: 1.25em;
+    background-color: var(--color-blue-900);
+    padding: .125em;
+    overflow: hidden;
+
+    & .progress-bar {
+        width: 75%;
+        padding: .5625em;
+        border-radius: 1.25em;
+        background: var(--gradient-secundary);
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            width: .75em;
+            height: .75em;
+            border-radius: 50%;
+            background-color: var(--color-white);
+            right: .3125em;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+.storage-limits {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    & > p {
+        font-weight: 900;
+        font-size: .75em;
+        line-height: 115%;
+        color: var(--color-blue-200);
+    }
+}
+
+.storage-left-container {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    padding: 1em 1.5313em;
+    background-color: var(--color-white);
+    border-radius: .625em;
+    left: 50%;
+    bottom: -3.125em;
+    transform: translateX(-50%);
+
+    & > p {
+        font-weight: bold;
+        font-size: 2.5em;
+        line-height: 100%;
+        color: var(--color-blue-950);
+    }
+
+    & > span {
+        font-size: .75em;
+        font-weight: bold;
+        line-height: 115%;
+        letter-spacing: .0625em;
+        color: var(--color-blue-950);
+        opacity: 0.5;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        border-bottom: 1.5625em solid transparent;
+        border-right: 1.5625em solid var(--color-white);
+        bottom: -0.9375em;
+        right: 0;
+        opacity: 0;
+        transition: opacity 0.35s ease-out;
+    }
+
+    @media screen and (min-width: 64em) {
+        & {
+            height: 3.75em;
+            inset: initial;
+            transform: translateX(0%);
+            right: 2.5em;
+            top: -1.25em;
+        }
+    }
+
+    @media screen and (min-width:64em) {
+        &::after{
+            opacity: 1;
+        }
+    }
+}
+
+.ornament-background {
+    width: 100%;
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+
+    & > img {
+        height:clamp(21.6875em,36vw,26.25em);
+        object-fit: fill;
+    }
+
+    @media screen and (min-width: 43.75em) {
+        & {
+            opacity: 1;
+        }
+    }
+}

@@ -1,0 +1,83 @@
+*,
+*::after,
+*::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-white: #fff;
+    --color-Black: #000;
+
+    --color-blue-950: #0c122c;
+    --color-blue-900: #0f1b3d;
+    --color-blue-850: #1e2d69;
+    --color-blue-600: #697ed4;
+    --color-blue-200: #dbd9ff;
+
+    --gradient-primary: linear-gradient(
+        to right,
+        var(--color-blue-850),
+        var(--color-blue-950)
+    );
+    --gradient-secundary: linear-gradient(to right, #ffa197, #ff4a95);
+
+    --font-raleway: "Raleway", sans-serif;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--font-raleway);
+    background: url(./images/bg-mobile.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    @media screen and (min-width: 43.75em) {
+        & {
+            background: none;
+            background-color: var(--color-blue-950);
+        }
+    }
+}
+
+li {
+    list-style: none;
+}
+
+/* Accessibility */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+@media (prefers-reduced-motion: reduce){
+    .ornament-background {
+        transition: none;
+    }
+
+    .storage-left-container::after{
+        transition: none;
+    }
+}
